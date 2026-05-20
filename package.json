@@ -1,0 +1,12 @@
+{
+  "name": "cv-online-topher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio & Online CV of Chrystopher, Chef de projet Technico-Fonctionnel & Delivery Manager",
+  "scripts": {
+    "dev": "npx -y serve ."
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.13"
+  }
+}
