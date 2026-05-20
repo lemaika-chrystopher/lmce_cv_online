@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrystopher LEMAIKA — CV Imprimable Style Noir & Blanc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a; /* Slate 900 - Noir charbon de bois très élégant */
+            --primary-light: #475569; /* Slate 600 */
+            --accent: #334155; /* Slate 700 */
+            --text-dark: #0f172a;
+            --text-light: #475569;
+            --sidebar-bg: #f8fafc; /* Très léger fond gris pour structurer sans consommer d'encre */
+            --badge-bg: #f1f5f9;
+            --border: #cbd5e1;
+            --font-title: 'Outfit', 'Inter', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.35;
+            font-size: 8.5pt;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* Conteneur principal A4 - Bloqué sur 1 page */
+        .cv-container {
+            width: 210mm;
+            height: 297mm;
+            max-height: 297mm;
+            margin: 0 auto;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* En-tête épuré et premium */
+        header {
+            background-color: #ffffff;
+            color: var(--primary);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+            height: 48mm;
+        }
+
+        .header-title {
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        .header-title h1 {
+            font-family: var(--font-title);
+            font-size: 21pt;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .header-title h1 span {
+            font-weight: 400;
+        }
+
+        .header-title p {
+            font-family: var(--font-title);
+            font-size: 11pt;
+            color: var(--primary-light);
+            font-weight: 600;
+            margin-top: 4px;
+            letter-spacing: 0.2px;
+        }
+
+        .header-badge {
+            border: 2px solid var(--primary);
+            padding: 5px 12px;
+            border-radius: 0px; /* Style géométrique carré très moderne */
+            color: var(--primary);
+            font-size: 8pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Corps du CV (Deux Colonnes) */
+        .cv-body {
+            display: flex;
+            height: 249mm;
+        }
+
+        /* Colonne de Gauche (Sidebar) */
+        .sidebar {
+            width: 32%;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            padding: 18px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: 100%;
+        }
+
+        /* Colonne de Droite (Main Content) */
+        .main-content {
+            width: 68%;
+            padding: 18px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+        }
+
+        /* Sections structures */
+        .sidebar-section h3, .main-section h2 {
+            font-family: var(--font-title);
+            color: var(--primary);
+            font-size: 9.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 3px;
+            margin-bottom: 8px;
+        }
+
+        .main-section h2 {
+            font-size: 10.5pt;
+            position: relative;
+        }
+
+        /* Infos de Contact */
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 8pt;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-dark);
+        }
+
+        .contact-list li strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .contact-list a {
+            color: var(--text-dark);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--primary-light);
+        }
+
+        /* QR Codes élégants */
+        .qrs-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .qr-box {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 6px 4px;
+        }
+
+        .qr-box img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            margin-bottom: 4px;
+            filter: contrast(1.1);
+        }
+
+        .qr-box span {
+            font-size: 6.5pt;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Compétences */
+        .skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .skill-group h4 {
+            font-size: 8pt;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        .skill-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+        }
+
+        .skill-badge {
+            background-color: var(--badge-bg);
+            border: 1px solid var(--border);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 7.2pt;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Langues */
+        .languages-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 8.2pt;
+        }
+
+        .languages-list li {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+        }
+
+        .languages-list li strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Profil / Synthèse */
+        .profile-text {
+            font-size: 8.5pt;
+            color: var(--text-dark);
+            text-align: justify;
+            line-height: 1.35;
+        }
+
+        /* Expériences en Ligne Temporelle (Timeline) */
+        .experience-list {
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .experience-list::before {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 5px;
+            bottom: 5px;
+            width: 1px;
+            background-color: var(--primary);
+        }
+
+        .experience-item {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .experience-item:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* Petit nœud pour la timeline */
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 4px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: 2px solid var(--primary);
+            z-index: 2;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2px;
+        }
+
+        .exp-role {
+            font-size: 9pt;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .exp-company {
+            font-size: 8.5pt;
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .exp-date {
+            font-size: 8pt;
+            color: var(--primary-light);
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+
+        .exp-desc {
+            font-size: 8pt;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 3px;
+        }
+
+        .exp-bullets {
+            list-style-type: square;
+            margin-left: 12px;
+            font-size: 8pt;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .exp-bullets li {
+            padding-left: 1px;
+        }
+
+        /* Autres expériences compactes */
+        .other-exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 8pt;
+        }
+
+        .other-exp-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 2px;
+        }
+
+        .other-exp-item:last-child {
+            border-bottom: none;
+        }
+
+        .other-exp-role {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .other-exp-company {
+            color: var(--text-light);
+        }
+
+        .other-exp-date {
+            color: var(--primary-light);
+            font-size: 7.5pt;
+            font-weight: 500;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+
+        /* Formations */
+        .education-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .edu-info {
+            font-size: 8pt;
+        }
+
+        .edu-degree {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .edu-school {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .edu-date {
+            font-size: 7.5pt;
+            color: var(--primary-light);
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+
+        .edu-desc {
+            font-size: 7.5pt;
+            color: var(--text-light);
+            margin-top: 1px;
+        }
+
+        /* Bouton Flottant pour l'Impression */
+        .print-btn-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+        }
+
+        .print-btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 10px 20px;
+            font-family: var(--font-title);
+            font-size: 9.5pt;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .print-btn svg {
+            fill: currentColor;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                color: #000000;
+            }
+
+            .cv-container {
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+            }
+
+            .print-btn-container {
+                display: none;
+            }
+
+            @page {
+                size: A4;
+                margin: 0;
+            }
+
+            header {
+                padding: 20px 30px !important;
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                border-bottom: 2px solid #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .sidebar {
+                background-color: #f8fafc !important; /* Force le fond léger pour le design */
+                border-right: 1px solid #cbd5e1 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .experience-list::before {
+                background-color: #000000 !important;
+            }
+
+            .experience-item::before {
+                border-color: #000000 !important;
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bouton d'impression -->
+    <div class="print-btn-container">
+        <button onclick="window.print();" class="print-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+            Imprimer le CV N&B Premium
+        </button>
+    </div>
+
+    <!-- Conteneur principal A4 -->
+    <div class="cv-container">
+        
+        <!-- En-tête -->
+        <header>
+            <div class="header-title">
+                <h1>Chrystopher <span>LEMAIKA</span></h1>
+                <p>Chef de Projet Technico-Fonctionnel & Delivery Manager</p>
+            </div>
+            <div class="header-badge">
+                12 ans d'exp. — Bac +5
+            </div>
+        </header>
+
+        <!-- Corps du CV -->
+        <div class="cv-body">
+            
+            <!-- Colonne Gauche (Coordonnées, QR Codes, Compétences) -->
+            <aside class="sidebar">
+                
+                <!-- Coordonnées -->
+                <section class="sidebar-section">
+                    <h3>Contact</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <strong>Email :</strong> <a href="mailto:lemaika.chrystopher@gmail.com">lemaika.chrystopher@gmail.com</a>
+                        </li>
+                        <li>
+                            <strong>Adresse :</strong> 92220 Bagneux, IDF
+                        </li>
+                        <li>
+                            <strong>Site :</strong> <a href="https://lmce-chrystopher.vercel.app/" target="_blank">lmce-chrystopher.vercel.app</a>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- QR Codes pour le Job Dating -->
+                <section class="sidebar-section">
+                    <h3>Accès CV & Réseau</h3>
+                    <div class="qrs-container">
+                        <div class="qr-box">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fchrystopher-lemaika-7ba59596%2F" alt="QR Code LinkedIn">
+                            <span>LinkedIn</span>
+                        </div>
+                        <div class="qr-box">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Flmce-chrystopher.vercel.app%2F" alt="QR Code Site Web">
+                            <span>Version Web</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Compétences -->
+                <section class="sidebar-section">
+                    <h3>Compétences</h3>
+                    <div class="skills-list">
+                        <div class="skill-group">
+                            <h4>Agile & Pilotage</h4>
+                            <div class="skill-badges">
+                                <span class="skill-badge">Agile / Scrum</span>
+                                <span class="skill-badge">Cycle en V</span>
+                                <span class="skill-badge">MCO / TMA</span>
+                                <span class="skill-badge">Rédaction SFD/SFT</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <h4>Techniques & Dev</h4>
+                            <div class="skill-badges">
+                                <span class="skill-badge">PHP / Symfony</span>
+                                <span class="skill-badge">SQL (Oracle, PG)</span>
+                                <span class="skill-badge">Angular</span>
+                                <span class="skill-badge">JavaScript / REST</span>
+                                <span class="skill-badge">Shell / Bash</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <h4>Méthodes & Outils</h4>
+                            <div class="skill-badges">
+                                <span class="skill-badge">Process ITIL</span>
+                                <span class="skill-badge">JIRA / Mantis</span>
+                                <span class="skill-badge">ServiceNow</span>
+                                <span class="skill-badge">ETL Talend</span>
+                                <span class="skill-badge">Git / Vercel</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Langues -->
+                <section class="sidebar-section">
+                    <h3>Langues</h3>
+                    <ul class="languages-list">
+                        <li><strong>Français :</strong> Maternelle</li>
+                        <li><strong>Anglais :</strong> Notions</li>
+                    </ul>
+                </section>
+
+            </aside>
+
+            <!-- Colonne Droite (Profil, Expériences, Formations) -->
+            <main class="main-content">
+                
+                <!-- Profil Professionnel -->
+                <section class="main-section">
+                    <h2>Profil Professionnel</h2>
+                    <p class="profile-text">
+                        Professionnel de l'IT avec 12 ans d'expérience, dont 5 ans dans le pilotage de projets technico-fonctionnels et le Delivery Management de SI critiques (RATP, GRDF, Docapost). Expert en maintien en condition opérationnelle (MCO), gestion d'équipes et rédaction fonctionnelle, appuyé par un solide parcours initial de développeur.
+                    </p>
+                </section>
+
+                <!-- Expériences Professionnelles Récentes -->
+                <section class="main-section">
+                    <h2>Expériences Récentes</h2>
+                    
+                    <div class="experience-list">
+                        <!-- Expérience 1: RATP STAF -->
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <div>
+                                    <span class="exp-role">Chef de projet Technico-Fonctionnel</span> — 
+                                    <span class="exp-company">RATP (Digital & Innovation)</span>
+                                </div>
+                                <span class="exp-date">12/2024 — 04/2026</span>
+                            </div>
+                            <p class="exp-desc">MCO de 3 applications stratégiques STAF (Facturation DEFACTO, OPTEAM, DHE).</p>
+                            <ul class="exp-bullets">
+                                <li>Validation technique, coordination inter-SI et suivi d'impact.</li>
+                                <li>Rédaction documentaire (SFD, SFT, DEX, DAT) et maintenance corrective/évolutive.</li>
+                                <li>Analyses de données (requêtes SQL, Talend, Oracle, PG) et support N1/N2.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Expérience 2: RATP Finance -->
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <div>
+                                    <span class="exp-role">Chef de projet Technico-Fonctionnel</span> — 
+                                    <span class="exp-company">RATP (Digital & Innovation)</span>
+                                </div>
+                                <span class="exp-date">05/2023 — 12/2024</span>
+                            </div>
+                            <p class="exp-desc">MCO de 4 applications critiques Finance (Dématérialisation LAD, Portail PFC).</p>
+                            <ul class="exp-bullets">
+                                <li>Pilotage et surveillance de l'activité des intégrateurs logiciels tiers.</li>
+                                <li>Animation d'ateliers AMOE/AMOA et réunions de copilotage mensuelles.</li>
+                                <li>Optimisation du delivery, gestion des risques et escalade des incidents.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Expérience 3: RATP RER/PSI -->
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <div>
+                                    <span class="exp-role">Chef de projet TF & Développeur Senior</span> — 
+                                    <span class="exp-company">RATP (RER / PSI)</span>
+                                </div>
+                                <span class="exp-date">10/2021 — 05/2023</span>
+                            </div>
+                            <p class="exp-desc">Applications d'aide à la décision pour concepteurs de transport RER A et B.</p>
+                            <ul class="exp-bullets">
+                                <li>Conception & dev d'OPGR V2 (PHP/Symfony, architecture hexagonale, API REST).</li>
+                                <li>Rédaction de SFD/SFT et documentation technique en rétro-engineering.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Expérience 4: GRDF -->
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <div>
+                                    <span class="exp-role">Développeur Fullstack Senior & Lead Tech</span> — 
+                                    <span class="exp-company">GRDF (TDR)</span>
+                                </div>
+                                <span class="exp-date">11/2020 — 10/2021</span>
+                            </div>
+                            <p class="exp-desc">Application de traçabilité des régulateurs avec synchronisation multi-SI.</p>
+                            <ul class="exp-bullets">
+                                <li>Lead technique et coordination Agile (Scrum, code review, qualité).</li>
+                                <li>Dev front, back et API (PHP, Symfony, Angular, Ionic, Mobile).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Expériences Passées Synthétisées -->
+                <section class="main-section">
+                    <h2>Expériences Précédentes</h2>
+                    <div class="other-exp-list">
+                        <div class="other-exp-item">
+                            <div>
+                                <span class="other-exp-role">Référent Technique PHP/Symfony & React</span> — 
+                                <span class="other-exp-company">Funecap Groupe</span>
+                            </div>
+                            <span class="other-exp-date">2020</span>
+                        </div>
+                        <div class="other-exp-item">
+                            <div>
+                                <span class="other-exp-role">Développeur Fullstack Symfony & Angular</span> — 
+                                <span class="other-exp-company">Docapost (Comutitres Navigo)</span>
+                            </div>
+                            <span class="other-exp-date">2017 — 2020</span>
+                        </div>
+                        <div class="other-exp-item">
+                            <div>
+                                <span class="other-exp-role">Développeur Fullstack Symfony & Angular 2</span> — 
+                                <span class="other-exp-company">LVMH Dior</span>
+                            </div>
+                            <span class="other-exp-date">2017</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Éducation & Formations -->
+                <section class="main-section">
+                    <h2>Formations</h2>
+                    <div class="education-list">
+                        <div class="education-item">
+                            <div class="edu-info">
+                                <span class="edu-degree">Diplôme d'Ingénieur Informatique</span> — 
+                                <span class="edu-school">École Supérieure Polytechnique (ESP)</span>
+                                <div class="edu-desc">Spécialité : Électronique et Informatique Industrielle</div>
+                            </div>
+                            <span class="edu-date">2007 — 2012</span>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
